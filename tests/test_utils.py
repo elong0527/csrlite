@@ -88,6 +88,7 @@ class TestUtils(unittest.TestCase):
             "VALUES = 'x = 1' OR ORDER = 1": [1, 2],
             "\"GROUP\" = 'A' AND ORDER = 1": [1],
             "1=1": [1, 2, 3],
+            "ORDER = 1 OR TRUE = (GROUP = 'B')": [1, 2],
         }
         for filter_str, expected in filters.items():
             with self.subTest(filter_str):

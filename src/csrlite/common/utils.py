@@ -5,7 +5,7 @@ import polars as pl
 
 # Texts are matched too, because they can have the same words. A name is before an operator.
 _TEXT_OR_NAME: re.Pattern[str] = re.compile(
-    r"""'[^']*'|"[^"]*"|\b(?!(?:AND|OR|NOT)\b)([A-Z_]\w*)\b"""
+    r"""'[^']*'|"[^"]*"|\b(?!(?:AND|OR|NOT|TRUE|FALSE|NULL)\b)([A-Z_]\w*)\b"""
     r"""(?=\s*[=<>!]|\s+(?:NOT\s+)?(?:IN|IS|LIKE|ILIKE|BETWEEN)\b)""",
     flags=re.IGNORECASE,
 )
