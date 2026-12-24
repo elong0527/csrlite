@@ -153,7 +153,7 @@ def mh_summary_ard(
     results: list[dict[str, Any]] = []
 
     # Get total population counts by group
-    pop_counts = adsl.group_by(group_col).count().sort(group_col)
+    pop_counts = adsl.group_by(group_col).agg(pl.len().alias("count")).sort(group_col)
     groups: list[Any] = pop_counts.select(group_col).to_series().to_list()
     # Pre-calculate totals map
     pop_totals: dict[Any, int] = {
@@ -179,7 +179,12 @@ def mh_summary_ard(
         subset = filtered_obs.join(pop_data.select([id_col, group_col]), on=id_col, how="inner")
 
         # 3. Group by Group Col
-        counts = subset.select(id_col, group_col).unique().group_by(group_col).count()
+        counts = (
+            subset.select(id_col, group_col)
+            .unique()
+            .group_by(group_col)
+            .agg(pl.len().alias("count"))
+        )
         counts_map = {row[group_col]: row["count"] for row in counts.iter_rows(named=True)}
 
         for g in groups:

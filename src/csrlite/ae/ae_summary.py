@@ -22,7 +22,7 @@ from ..common.count import count_subject, count_subject_with_observation
 from ..common.parse import StudyPlanParser
 from ..common.plan import StudyPlan
 from ..common.rtf import create_rtf_table_n_pct
-from ..common.utils import apply_common_filters
+from ..common.utils import apply_common_filters, filter_to_expr
 
 
 def study_plan_to_ae_summary(
@@ -268,7 +268,7 @@ def ae_summary_ard(
             observation_to_filter.filter(
                 pl.col(id_var_name).is_in(population_filtered[id_var_name].to_list())
             )
-            .filter(pl.sql_expr(variable_filter))
+            .filter(filter_to_expr(variable_filter))
             .with_columns(pl.lit(variable_label).alias("__index__"))
         )
 

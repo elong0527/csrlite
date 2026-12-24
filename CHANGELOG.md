@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- **Polars 2**: The medical history summary uses `pl.len()` instead of `GroupBy.count()`, which does not exist in Polars 2.
+- **Polars 2**: Filters accept columns with the name of a SQL keyword again, such as `GROUP = 'A'` or `ORDER IN (1, 2)`.
+
 ## [0.2.1]
 
 ### Added
